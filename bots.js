@@ -13,7 +13,7 @@ const BOTS = [
         inviteUrl: "https://discord.com/oauth2/authorize?client_id=TUTAJ_ID_BOTA&permissions=8&scope=bot%20applications.commands",
         priority: 3,
         category: "Nasz bot / Multi-tool",
-        tags: ["lemur", "moderacja", "ekonomia", "muzyka", "nasz"]
+        tags: ["lemur", "szwagiery", "moderacja", "ekonomia", "muzyka", "nasz"]
     },
     {
         title: "Radio MAJ Bot",
