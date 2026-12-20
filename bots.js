@@ -20,12 +20,12 @@ const BOTS = [
         tags: ["dyno", "moderacja", "automod", "powitania", "logi", "polecany"]
     },
 
-    // --- PRIORYTET 1: ZWYKŁE BOTY ---
+
     {
         title: "Jockie Music",
         description: "Popularny bot muzyczny pozwalający na puszczanie muzyki z wielu źródeł jednocześnie.",
         inviteUrl: "https://www.jockiemusic.com/",
-        priority: 1,
+        priority: 2,
         category: "Muzyka",
         tags: ["jockie", "music", "muzyka", "voice"]
     },
@@ -33,7 +33,7 @@ const BOTS = [
         title: "Ticket Tool",
         description: "Wygodny system zgłoszeń (ticketów) dla administracji serwera i supportu.",
         inviteUrl: "https://discord.com/oauth2/authorize?client_id=557628352828014614&scope=bot%20applications.commands",
-        priority: 1,
+        priority: 2,
         category: "Administracja",
         tags: ["ticket", "tool", "pomoc", "support", "moderacja"]
     },
@@ -41,7 +41,7 @@ const BOTS = [
         title: "Statbot",
         description: "Zaawansowane statystyki serwera, aktywności kanałów głosowych i tekstowych.",
         inviteUrl: "https://statbot.net/",
-        priority: 1,
+        priority: 2,
         category: "Statystyki",
         tags: ["statbot", "statystyki", "aktywność"]
     }
