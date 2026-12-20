@@ -22,36 +22,12 @@ const BOTS = [
 
     // --- PRIORYTET 1: ZWYKŁE BOTY ---
     {
-        title: "Orpheus",
-        description: "Bot muzyczny i radiowy do odtwarzania muzyki na kanałach głosowych.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Muzyka / Radio",
-        tags: ["orpheus", "radio", "muzyka", "voice"]
-    },
-    {
-        title: "StartIT",
-        description: "Bot społecznościowy i narzędziowy.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Narzędzia",
-        tags: ["startit", "narzędzia"]
-    },
-    {
         title: "Jockie Music",
         description: "Popularny bot muzyczny pozwalający na puszczanie muzyki z wielu źródeł jednocześnie.",
         inviteUrl: "https://www.jockiemusic.com/",
         priority: 1,
         category: "Muzyka",
         tags: ["jockie", "music", "muzyka", "voice"]
-    },
-    {
-        title: "Ballsdex",
-        description: "Gra kolekcjonerska na Discordzie — łap, wymieniaj i zbieraj krajokulki.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Gry / Zabawa",
-        tags: ["ballsdex", "krajokulki", "countryballs", "gra", "kolekcja"]
     },
     {
         title: "Ticket Tool",
@@ -62,51 +38,11 @@ const BOTS = [
         tags: ["ticket", "tool", "pomoc", "support", "moderacja"]
     },
     {
-        title: "DISBOARD",
-        description: "Oficjalny bot do podbijania (/bump) i promowania serwera Discord na liście DISBOARD.",
-        inviteUrl: "https://disboard.org/",
-        priority: 1,
-        category: "Promocja",
-        tags: ["disboard", "bump", "promocja", "lista"]
-    },
-    {
-        title: "CopyKitten",
-        description: "Bot użytkowy do kopiowania i zarządzania elementami serwera.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Narzędzia",
-        tags: ["copykitten", "kopiowanie", "narzędzia"]
-    },
-    {
-        title: "Subo",
-        description: "Bot wielofunkcyjny na serwer Discord.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Narzędzia",
-        tags: ["subo", "narzędzia"]
-    },
-    {
-        title: "Akinator",
-        description: "Popularna gra w zgadywanie postaci prosto na czacie Discorda.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Gry / Zabawa",
-        tags: ["akinator", "gra", "zabawa", "zgadywanie"]
-    },
-    {
         title: "Statbot",
         description: "Zaawansowane statystyki serwera, aktywności kanałów głosowych i tekstowych.",
         inviteUrl: "https://statbot.net/",
         priority: 1,
         category: "Statystyki",
         tags: ["statbot", "statystyki", "aktywność"]
-    },
-    {
-        title: "PixxieBot",
-        description: "Bot rozrywkowy i społecznościowy na serwer.",
-        inviteUrl: "",
-        priority: 1,
-        category: "Zabawa",
-        tags: ["pixxiebot", "zabawa", "rozrywka"]
     }
 ];
