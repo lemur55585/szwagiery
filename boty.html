@@ -114,10 +114,10 @@
     </div>
 
     <div class="filter-bar">
-        <button class="filter-btn active" data-priority="all">Wszystkie</button>
-        <button class="filter-btn" data-priority="3">Nasze boty (3)</button>
-        <button class="filter-btn" data-priority="2">Polecane (2)</button>
-        <button class="filter-btn" data-priority="1">Zwykłe (1)</button>
+        <button class="filter-btn active" data-priority="all">Wszystkie (<span id="count-all">0</span>)</button>
+        <button class="filter-btn" data-priority="3">Nasze boty (<span id="count-3">0</span>)</button>
+        <button class="filter-btn" data-priority="2">Polecane (<span id="count-2">0</span>)</button>
+        <button class="filter-btn" data-priority="1">Zwykłe (<span id="count-1">0</span>)</button>
     </div>
 
     <main class="grid" id="botsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 1200px;"></main>
@@ -139,6 +139,18 @@
             2: 'Polecany',
             1: 'Zwykły'
         };
+
+        function updateCounts() {
+            const counts = { 1: 0, 2: 0, 3: 0 };
+            BOTS.forEach(bot => {
+                const p = [1, 2, 3].includes(bot.priority) ? bot.priority : 1;
+                counts[p]++;
+            });
+            document.getElementById('count-all').textContent = BOTS.length;
+            document.getElementById('count-3').textContent = counts[3];
+            document.getElementById('count-2').textContent = counts[2];
+            document.getElementById('count-1').textContent = counts[1];
+        }
 
         function renderBots() {
             botsGrid.innerHTML = '';
@@ -189,6 +201,7 @@
             });
         }
 
+        updateCounts();
         renderBots();
         searchInput.addEventListener('input', renderBots);
 
