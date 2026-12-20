@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Botów Discord - Szwagiery.pl</title>
+    <meta name="description" content="Katalog i wyszukiwarka botów Discord społeczności Szwagiery.pl.">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <meta name="theme-color" content="#120c08">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-container {
+            width: 90%;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            width: 90%;
+            max-width: 800px;
+        }
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 7px 16px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+            background: #261a11;
+        }
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .bot-badge {
+            display: inline-block;
+            background: var(--border-color);
+            color: var(--text-main);
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .priority-badge-3 {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-accent));
+            color: #0d0805;
+            font-weight: bold;
+        }
+        .priority-badge-2 {
+            background: #1f3b2c;
+            color: #8ce99a;
+            border: 1px solid #2b8a3e;
+            font-weight: bold;
+        }
+        .priority-badge-1 {
+            background: #261f1a;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+        .card.priority-3 {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 22px rgba(212, 163, 89, 0.22), 0 10px 20px rgba(0, 0, 0, 0.6);
+        }
+        .no-results {
+            color: var(--text-muted);
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="logo.jpg" alt="Szwagiery.pl Logo">
+            </a>
+        </div>
+        <a href="index.html" class="back-link">&larr; Wróć do Strony Głównej</a>
+        <h1>Katalog Botów Discord</h1>
+        <p class="subtitle">Wyszukaj i dodaj nasze lub polecane boty na swój serwer</p>
+        <div class="divider"></div>
+    </header>
+
+    <!-- Wyszukiwarka -->
+    <div class="search-container">
+        <label class="field-label" for="botSearch">Wyszukaj bota</label>
+        <input type="text" id="botSearch" placeholder="Szukaj po nazwie, opisie lub tagach..." autocomplete="off">
+    </div>
+
+    <!-- Szybkie filtry priorytetu -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-priority="all">Wszystkie</button>
+        <button class="filter-btn" data-priority="3">Nasze boty (3)</button>
+        <button class="filter-btn" data-priority="2">Polecane (2)</button>
+        <button class="filter-btn" data-priority="1">Zwykłe (1)</button>
+    </div>
+
+    <!-- Lista botów renderowana z pliku bots.js -->
+    <main class="grid" id="botsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 1200px;"></main>
+
+    <div class="footer-note">
+        Napędzane przez <a href="#">Szwagiery.pl</a> &copy; 2026
+    </div>
+
+    <!-- Najpierw ładujemy bazę botów -->
+    <script src="bots.js"></script>
+
+    <!-- Logika sortowania, filtrowania i wyświetlania -->
+    <script>
+        const botsGrid = document.getElementById('botsGrid');
+        const searchInput = document.getElementById('botSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let activePriority = 'all';
+
+        const PRIORITY_LABELS = {
+            3: 'Nasz bot',
+            2: 'Polecany',
+            1: 'Zwykły'
+        };
+
+        function renderBots() {
+            botsGrid.innerHTML = '';
+            const query = searchInput.value.toLowerCase().trim();
+
+            const filtered = [...BOTS]
+                .sort((a, b) => (b.priority || 1) - (a.priority || 1))
+                .filter(bot => {
+                    const p = bot.priority || 1;
+                    if (activePriority !== 'all' && String(p) !== activePriority) {
+                        return false;
+                    }
+                    if (!query) return true;
+                    const matchTitle = bot.title.toLowerCase().includes(query);
+                    const matchDesc = bot.description.toLowerCase().includes(query);
+                    const matchCat = bot.category && bot.category.toLowerCase().includes(query);
+                    const matchTags = bot.tags && bot.tags.some(t => t.toLowerCase().includes(query));
+                    return matchTitle || matchDesc || matchCat || matchTags;
+                });
+
+            if (filtered.length === 0) {
+                botsGrid.innerHTML = '<div class="no-results">Nie znaleziono botów pasujących do filtrów.</div>';
+                return;
+            }
+
+            filtered.forEach(bot => {
+                const p = [1, 2, 3].includes(bot.priority) ? bot.priority : 1;
+                const card = document.createElement('div');
+                card.className = `card priority-${p}`;
+
+                const hasValidUrl = bot.inviteUrl && bot.inviteUrl.trim() !== '';
+                const buttonHtml = hasValidUrl
+                    ? `<a href="${bot.inviteUrl}" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>`
+                    : `<span class="btn btn-soon">Brak linku</span>`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="badges-row">
+                            <span class="bot-badge priority-badge-${p}">${PRIORITY_LABELS[p]}</span>
+                            ${bot.category ? `<span class="bot-badge">${bot.category}</span>` : ''}
+                        </div>
+                        <h3>${bot.title}</h3>
+                        <p>${bot.description}</p>
+                    </div>
+                    ${buttonHtml}
+                `;
+                botsGrid.appendChild(card);
+            });
+        }
+
+        // Start
+        renderBots();
+
+        // Szukanie na żywo
+        searchInput.addEventListener('input', renderBots);
+
+        // Obsługa przycisków filtra priorytetu
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activePriority = btn.dataset.priority;
+                renderBots();
+            });
+        });
+    </script>
+
+</body>
+</html>
