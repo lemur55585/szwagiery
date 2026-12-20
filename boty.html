@@ -3,8 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Botów Discord - Szwagiery.pl</title>
-    <meta name="description" content="Katalog i wyszukiwarka botów Discord społeczności Szwagiery.pl.">
+    <title>Katalog Botów Discord – Szwagiery Bot | Szwagiery.pl</title>
+    <meta name="description" content="Przeglądaj katalog botów Discord od Szwagiery.pl. Dodaj Szwagiery Bot i inne polecane boty na swój serwer Discord jednym kliknięciem.">
+    <meta name="keywords" content="szwagiery bot, katalog botów discord, szwagiery pl, boty discord, lemur bot, radio maj bot">
+    <link rel="canonical" href="https://szwagiery.pl/boty.html">
+
+    <meta property="og:title" content="Katalog Botów Discord – Szwagiery.pl">
+    <meta property="og:description" content="Wyszukaj i dodaj nasze lub polecane boty na swój serwer Discord.">
+    <meta property="og:image" content="https://szwagiery.pl/logo.jpg">
+    <meta property="og:url" content="https://szwagiery.pl/boty.html">
+    <meta property="og:type" content="website">
+
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <meta name="theme-color" content="#120c08">
     <link rel="stylesheet" href="style.css">
@@ -99,13 +108,11 @@
         <div class="divider"></div>
     </header>
 
-    <!-- Wyszukiwarka -->
     <div class="search-container">
         <label class="field-label" for="botSearch">Wyszukaj bota</label>
         <input type="text" id="botSearch" placeholder="Szukaj po nazwie, opisie lub tagach..." autocomplete="off">
     </div>
 
-    <!-- Szybkie filtry priorytetu -->
     <div class="filter-bar">
         <button class="filter-btn active" data-priority="all">Wszystkie</button>
         <button class="filter-btn" data-priority="3">Nasze boty (3)</button>
@@ -113,17 +120,13 @@
         <button class="filter-btn" data-priority="1">Zwykłe (1)</button>
     </div>
 
-    <!-- Lista botów renderowana z pliku bots.js -->
     <main class="grid" id="botsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 1200px;"></main>
 
     <div class="footer-note">
-        Napędzane przez <a href="#">Szwagiery.pl</a> &copy; 2026
+        Napędzane przez <a href="https://szwagiery.pl/">Szwagiery.pl</a> &copy; 2026
     </div>
 
-    <!-- Najpierw ładujemy bazę botów -->
     <script src="bots.js"></script>
-
-    <!-- Logika sortowania, filtrowania i wyświetlania -->
     <script>
         const botsGrid = document.getElementById('botsGrid');
         const searchInput = document.getElementById('botSearch');
@@ -186,13 +189,9 @@
             });
         }
 
-        // Start
         renderBots();
-
-        // Szukanie na żywo
         searchInput.addEventListener('input', renderBots);
 
-        // Obsługa przycisków filtra priorytetu
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
