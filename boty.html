@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Botów Discord – Szwagiery Bot | Szwagiery.pl</title>
-    <meta name="description" content="Przeglądaj katalog botów Discord od Szwagiery.pl. Dodaj Szwagiery Bot i inne polecane boty na swój serwer Discord jednym kliknięciem.">
-    <meta name="keywords" content="szwagiery bot, katalog botów discord, szwagiery pl, boty discord, lemur bot, radio maj bot">
+    <title>Katalog Botów Discord — Szwagiery.pl</title>
+    <meta name="description" content="Przeglądaj katalog botów Discord od Szwagiery.pl. Dodaj Dyno, Jockie Music, Ticket Tool, Statbot oraz nasze autorskie boty.">
     <link rel="canonical" href="https://szwagiery.pl/boty.html">
 
-    <meta property="og:title" content="Katalog Botów Discord – Szwagiery.pl">
+    <meta property="og:title" content="Katalog Botów Discord — Szwagiery.pl">
     <meta property="og:description" content="Wyszukaj i dodaj nasze lub polecane boty na swój serwer Discord.">
     <meta property="og:image" content="https://szwagiery.pl/logo.jpg">
     <meta property="og:url" content="https://szwagiery.pl/boty.html">
@@ -17,82 +16,6 @@
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <meta name="theme-color" content="#120c08">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .search-container {
-            width: 90%;
-            max-width: 650px;
-            margin: 0 auto 20px;
-        }
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            width: 90%;
-            max-width: 800px;
-        }
-        .filter-btn {
-            background: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 7px 16px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: bold;
-            transition: all 0.2s;
-        }
-        .filter-btn:hover,
-        .filter-btn.active {
-            border-color: var(--gold-primary);
-            color: var(--gold-light);
-            background: #261a11;
-        }
-        .badges-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-        .bot-badge {
-            display: inline-block;
-            background: var(--border-color);
-            color: var(--text-main);
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .priority-badge-3 {
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-accent));
-            color: #0d0805;
-            font-weight: bold;
-        }
-        .priority-badge-2 {
-            background: #1f3b2c;
-            color: #8ce99a;
-            border: 1px solid #2b8a3e;
-            font-weight: bold;
-        }
-        .priority-badge-1 {
-            background: #261f1a;
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-        }
-        .card.priority-3 {
-            border-color: var(--gold-primary);
-            box-shadow: 0 0 22px rgba(212, 163, 89, 0.22), 0 10px 20px rgba(0, 0, 0, 0.6);
-        }
-        .no-results {
-            color: var(--text-muted);
-            text-align: center;
-            grid-column: 1 / -1;
-            padding: 40px 20px;
-            font-size: 1.1rem;
-        }
-    </style>
 </head>
 <body>
 
@@ -110,107 +33,106 @@
 
     <div class="search-container">
         <label class="field-label" for="botSearch">Wyszukaj bota</label>
-        <input type="text" id="botSearch" placeholder="Szukaj po nazwie, opisie lub tagach..." autocomplete="off">
+        <input type="text" id="botSearch" placeholder="Szukaj po nazwie, opisie lub kategorii..." autocomplete="off">
     </div>
 
     <div class="filter-bar">
-        <button class="filter-btn active" data-priority="all">Wszystkie (<span id="count-all">0</span>)</button>
-        <button class="filter-btn" data-priority="3">Nasze boty (<span id="count-3">0</span>)</button>
-        <button class="filter-btn" data-priority="2">Polecane (<span id="count-2">0</span>)</button>
-        <button class="filter-btn" data-priority="1">Zwykłe (<span id="count-1">0</span>)</button>
+        <button class="filter-btn active" data-priority="all">Wszystkie</button>
+        <button class="filter-btn" data-priority="3">Nasze boty</button>
+        <button class="filter-btn" data-priority="2">Polecane</button>
+        <button class="filter-btn" data-priority="1">Zwykłe</button>
     </div>
 
-    <main class="grid" id="botsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); max-width: 1200px;"></main>
+    <main class="grid" id="botsGrid">
 
-    <div class="footer-note">
+        <!-- NOWE BOTY DODAJESZ KOPIUJĄC JEDEN BLOK <div class="card ..."> -->
+        <!-- data-priority: 3 = Nasz bot, 2 = Polecany, 1 = Zwykły -->
+
+        <div class="card priority-2" data-priority="2">
+            <div>
+                <div class="badges-row">
+                    <span class="bot-badge priority-badge-2">Polecany</span>
+                    <span class="bot-badge">Moderacja</span>
+                </div>
+                <h3>Dyno</h3>
+                <p>Klasyczny i niezawodny bot do moderacji, automodu, logów oraz powitań nowych użytkowników na serwerze.</p>
+            </div>
+            <a href="https://dyno.gg/invite" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>
+        </div>
+
+        <div class="card priority-2" data-priority="2">
+            <div>
+                <div class="badges-row">
+                    <span class="bot-badge priority-badge-2">Polecany</span>
+                    <span class="bot-badge">Muzyka</span>
+                </div>
+                <h3>Jockie Music</h3>
+                <p>Popularny bot muzyczny pozwalający na puszczanie muzyki z wielu źródeł jednocześnie.</p>
+            </div>
+            <a href="https://www.jockiemusic.com/" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>
+        </div>
+
+        <div class="card priority-2" data-priority="2">
+            <div>
+                <div class="badges-row">
+                    <span class="bot-badge priority-badge-2">Polecany</span>
+                    <span class="bot-badge">Administracja</span>
+                </div>
+                <h3>Ticket Tool</h3>
+                <p>Wygodny system zgłoszeń (ticketów) dla administracji serwera i supportu.</p>
+            </div>
+            <a href="https://discord.com/oauth2/authorize?client_id=557628352828014614&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>
+        </div>
+
+        <div class="card priority-2" data-priority="2">
+            <div>
+                <div class="badges-row">
+                    <span class="bot-badge priority-badge-2">Polecany</span>
+                    <span class="bot-badge">Statystyki</span>
+                </div>
+                <h3>Statbot</h3>
+                <p>Zaawansowane statystyki serwera, aktywności kanałów głosowych i tekstowych.</p>
+            </div>
+            <a href="https://statbot.net/" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>
+        </div>
+
+        <div class="no-results" id="noResults">Nie znaleziono botów pasujących do filtrów.</div>
+    </main>
+
+    <footer class="footer-note">
         Napędzane przez <a href="https://szwagiery.pl/">Szwagiery.pl</a> &copy; 2026
-    </div>
+    </footer>
 
-    <script src="bots.js"></script>
     <script>
-        const botsGrid = document.getElementById('botsGrid');
         const searchInput = document.getElementById('botSearch');
         const filterBtns = document.querySelectorAll('.filter-btn');
-
+        const cards = document.querySelectorAll('#botsGrid .card');
+        const noResults = document.getElementById('noResults');
         let activePriority = 'all';
 
-        const PRIORITY_LABELS = {
-            3: 'Nasz bot',
-            2: 'Polecany',
-            1: 'Zwykły'
-        };
+        function filterBots() {
+            const q = searchInput.value.toLowerCase().trim();
+            let visible = 0;
 
-        function updateCounts() {
-            const counts = { 1: 0, 2: 0, 3: 0 };
-            BOTS.forEach(bot => {
-                const p = [1, 2, 3].includes(bot.priority) ? bot.priority : 1;
-                counts[p]++;
+            cards.forEach(card => {
+                const matchPriority = activePriority === 'all' || card.dataset.priority === activePriority;
+                const matchText = !q || card.textContent.toLowerCase().includes(q);
+                const show = matchPriority && matchText;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visible++;
             });
-            document.getElementById('count-all').textContent = BOTS.length;
-            document.getElementById('count-3').textContent = counts[3];
-            document.getElementById('count-2').textContent = counts[2];
-            document.getElementById('count-1').textContent = counts[1];
+
+            noResults.style.display = visible === 0 ? 'block' : 'none';
         }
 
-        function renderBots() {
-            botsGrid.innerHTML = '';
-            const query = searchInput.value.toLowerCase().trim();
-
-            const filtered = [...BOTS]
-                .sort((a, b) => (b.priority || 1) - (a.priority || 1))
-                .filter(bot => {
-                    const p = bot.priority || 1;
-                    if (activePriority !== 'all' && String(p) !== activePriority) {
-                        return false;
-                    }
-                    if (!query) return true;
-                    const matchTitle = bot.title.toLowerCase().includes(query);
-                    const matchDesc = bot.description.toLowerCase().includes(query);
-                    const matchCat = bot.category && bot.category.toLowerCase().includes(query);
-                    const matchTags = bot.tags && bot.tags.some(t => t.toLowerCase().includes(query));
-                    return matchTitle || matchDesc || matchCat || matchTags;
-                });
-
-            if (filtered.length === 0) {
-                botsGrid.innerHTML = '<div class="no-results">Nie znaleziono botów pasujących do filtrów.</div>';
-                return;
-            }
-
-            filtered.forEach(bot => {
-                const p = [1, 2, 3].includes(bot.priority) ? bot.priority : 1;
-                const card = document.createElement('div');
-                card.className = `card priority-${p}`;
-
-                const hasValidUrl = bot.inviteUrl && bot.inviteUrl.trim() !== '';
-                const buttonHtml = hasValidUrl
-                    ? `<a href="${bot.inviteUrl}" target="_blank" rel="noopener noreferrer" class="btn">Dodaj bota</a>`
-                    : `<span class="btn btn-soon">Brak linku</span>`;
-
-                card.innerHTML = `
-                    <div>
-                        <div class="badges-row">
-                            <span class="bot-badge priority-badge-${p}">${PRIORITY_LABELS[p]}</span>
-                            ${bot.category ? `<span class="bot-badge">${bot.category}</span>` : ''}
-                        </div>
-                        <h3>${bot.title}</h3>
-                        <p>${bot.description}</p>
-                    </div>
-                    ${buttonHtml}
-                `;
-                botsGrid.appendChild(card);
-            });
-        }
-
-        updateCounts();
-        renderBots();
-        searchInput.addEventListener('input', renderBots);
+        searchInput.addEventListener('input', filterBots);
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 activePriority = btn.dataset.priority;
-                renderBots();
+                filterBots();
             });
         });
     </script>
