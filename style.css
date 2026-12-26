@@ -187,3 +187,16 @@ input[type="text"]:focus { border-color: var(--gold-primary); }
         font-size: 1.75rem;
     }
 }
+
+/* ===== Dodatki: nawigacja, lista serwerów, przyciski ===== */
+.top-nav { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-bottom:8px; }
+.card h3 { color:var(--gold-light); font-size:1.25rem; margin-bottom:8px; }
+.card p { color:var(--text-muted); font-size:0.92rem; line-height:1.5; margin-bottom:18px; }
+.priority-badge-3 { background:var(--gold-primary); color:#120c08; font-weight:bold; }
+.priority-badge-2 { background:var(--gold-accent); color:var(--gold-light); font-weight:bold; }
+.btn { display:inline-block; text-align:center; background:linear-gradient(135deg,var(--gold-primary),var(--gold-accent)); color:#120c08; font-weight:bold; text-decoration:none; padding:10px 16px; border-radius:8px; transition:filter .2s, transform .15s; }
+.btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+.no-results { display:none; grid-column:1 / -1; text-align:center; color:var(--text-muted); padding:30px 10px; }
+.footer-note { margin-top:auto; padding:24px 16px; color:var(--text-muted); font-size:.85rem; text-align:center; }
+.footer-note a { color:var(--gold-primary); text-decoration:none; }
+.footer-note a:hover { text-decoration:underline; }

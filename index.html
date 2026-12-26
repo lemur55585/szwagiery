@@ -3,39 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Szwagiery.pl - Katalog Botów Discord</title>
+    <title>Szwagiery.pl - Portal Botów i Serwerów Discord</title>
+    <meta name="description" content="Oficjalny portal Szwagiery.pl — katalog sprawdzonych botów oraz lista polskich serwerów Discord.">
+    <link rel="canonical" href="https://szwagiery.pl/">
+    <meta property="og:title" content="Szwagiery.pl - Portal Botów i Serwerów Discord">
+    <meta property="og:image" content="https://szwagiery.pl/logo.jpg">
+    <meta property="og:url" content="https://szwagiery.pl/">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <meta name="theme-color" content="#120c08">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="logo-container">
-            <img src="logo.png" alt="Szwagiery.pl Logo" />
-        </div>
+        <div class="logo-container"><img src="logo.jpg" alt="Szwagiery.pl Logo"></div>
         <h1>SZWAGIERY.PL</h1>
-        <p class="subtitle">Oficjalny portal i katalog botów Discord</p>
-        <a href="#" class="back-link">← Wróć do Strony Głównej</a>
+        <p class="subtitle">Oficjalny portal oraz katalog botów i serwerów Discord</p>
+        <div class="divider"></div>
     </header>
-    
-    <main>
-        <section class="search-container">
-            <label class="field-label" for="search">Wyszukaj bota</label>
-            <input type="text" id="search" placeholder="Szukaj botów..." />
-        </section>
-        
-        <section class="filter-bar">
-            <button class="filter-btn active">Wszystkie</button>
-            <button class="filter-btn">Nasze boty</button>
-            <button class="filter-btn">Polecane</button>
-            <button class="filter-btn">Zwykłe</button>
-        </section>
-
-        <section class="grid" id="bot-list">
-            <!-- Bot cards will be inserted here -->
-        </section>
+    <main class="grid grid-center">
+        <div class="card priority-3">
+            <div>
+                <div class="badges-row"><span class="bot-badge priority-badge-3">Katalog</span></div>
+                <h3>Katalog Botów Discord</h3>
+                <p>Przeglądaj i dodawaj nasze autorskie boty oraz sprawdzone narzędzia do moderacji, muzyki, statystyk i ticketów.</p>
+            </div>
+            <a href="boty.html" class="btn">Przeglądaj boty</a>
+        </div>
+        <div class="card priority-3">
+            <div>
+                <div class="badges-row"><span class="bot-badge priority-badge-3">Społeczność</span></div>
+                <h3>Lista Serwerów Discord</h3>
+                <p>Odkryj ciekawe polskie serwery Discord albo zgłoś własny serwer przez naszego bota komendą /zglos_serwer.</p>
+            </div>
+            <a href="serwery.html" class="btn">Przeglądaj serwery</a>
+        </div>
     </main>
-    
-    <footer>
-        <p>&copy; 2026 Napędzane przez Szwagiery.pl</p>
-    </footer>
+    <footer class="footer-note">Napędzane przez <a href="https://szwagiery.pl/">Szwagiery.pl</a> &copy; 2026</footer>
 </body>
 </html>

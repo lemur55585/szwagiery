@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Serwerów Discord - Szwagiery.pl</title>
+    <meta name="description" content="Przeglądaj sprawdzone polskie serwery Discord w katalogu Szwagiery.pl. Dołącz do społeczności lub zgłoś własny serwer przez naszego bota.">
+    <link rel="canonical" href="https://szwagiery.pl/serwery.html">
+    <meta property="og:title" content="Lista Serwerów Discord - Szwagiery.pl">
+    <meta property="og:description" content="Wyszukaj i dołącz do polecanych serwerów Discord lub dodaj swój serwer komendą /zglos_serwer.">
+    <meta property="og:image" content="https://szwagiery.pl/logo.jpg">
+    <meta property="og:url" content="https://szwagiery.pl/serwery.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <meta name="theme-color" content="#120c08">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container"><a href="index.html"><img src="logo.jpg" alt="Szwagiery.pl Logo"></a></div>
+        <nav class="top-nav">
+            <a href="index.html" class="back-link">&larr; Strona Główna</a>
+            <a href="boty.html" class="back-link">Katalog Botów &rarr;</a>
+        </nav>
+        <h1>Lista Serwerów Discord</h1>
+        <p class="subtitle">Dołącz do sprawdzonych społeczności lub zgłoś swój serwer komendą <code>/zglos_serwer</code> w naszym bocie</p>
+        <div class="divider"></div>
+    </header>
+
+    <div class="search-container">
+        <label class="field-label" for="serverSearch">Wyszukaj serwer</label>
+        <input type="text" id="serverSearch" placeholder="Szukaj po nazwie, opisie lub kategorii..." autocomplete="off">
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" data-priority="all">Wszystkie</button>
+        <button class="filter-btn" data-priority="3">Nasze serwery</button>
+        <button class="filter-btn" data-priority="2">Polecane</button>
+        <button class="filter-btn" data-priority="1">Społecznościowe</button>
+    </div>
+
+    <main class="grid" id="serversGrid">
+        <!-- NOWE SERWERY WKLEJASZ TUTAJ (komenda /serwer_html w bocie generuje gotowy blok) -->
+        <!-- data-priority: 3 = Nasz serwer, 2 = Polecany, 1 = Społecznościowy -->
+
+        <div class="card priority-3" data-priority="3">
+            <div>
+                <div class="badges-row">
+                    <span class="bot-badge priority-badge-3">Nasz serwer</span>
+                    <span class="bot-badge">Społeczność</span>
+                </div>
+                <h3>Szwagiery.pl Official</h3>
+                <p>Oficjalny serwer portalu Szwagiery.pl — wsparcie dla autorskich botów, aktualizacje katalogu i wspólne granie.</p>
+            </div>
+            <a href="https://discord.gg/szwagiery" target="_blank" rel="noopener noreferrer" class="btn">Dołącz na serwer</a>
+        </div>
+
+        <div class="no-results" id="noResults">Nie znaleziono serwerów pasujących do filtrów.</div>
+    </main>
+
+    <footer class="footer-note">Napędzane przez <a href="https://szwagiery.pl/">Szwagiery.pl</a> &copy; 2026</footer>
+
+    <script>
+        const searchInput = document.getElementById('serverSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('#serversGrid .card');
+        const noResults = document.getElementById('noResults');
+        let activePriority = 'all';
+        function filterServers() {
+            const q = searchInput.value.toLowerCase().trim();
+            let visible = 0;
+            cards.forEach(card => {
+                const show = (activePriority === 'all' || card.dataset.priority === activePriority)
+                          && (!q || card.textContent.toLowerCase().includes(q));
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visible++;
+            });
+            noResults.style.display = visible === 0 ? 'block' : 'none';
+        }
+        searchInput.addEventListener('input', filterServers);
+        filterBtns.forEach(btn => btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activePriority = btn.dataset.priority;
+            filterServers();
+        }));
+    </script>
+</body>
+</html>
